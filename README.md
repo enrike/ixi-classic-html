@@ -1,15 +1,15 @@
 # ixi classic html
 
-Browser editions of classic ixi software instruments, originally built in Macromedia Director in the early 2000s.
+Browser recreations of the classic Macromedia Director instruments released by ixi software in the early 2000s. These are ports of the *Director versions*, not replacements based on the later implementations.
 
-| Instrument | HTML entry point | Status |
+| Instrument | HTML entry point | Recovered original resources |
 | --- | --- | --- |
-| Connector | [connector.html](connector.html) | New reconstruction from the original Director archive. |
-| Lauki | [lauki.html](lauki.html) | Existing HTML edition, retained without rewriting. |
-| Slicer | [slicer.html](slicer.html) | Existing HTML edition, retained without rewriting. |
-| SpinDrum | [spindrum.html](spindrum.html) | Existing HTML edition, using the original graphics, sounds and settings. |
+| Connector | [connector.html](connector.html) | 15 connector shapes, three palettes, five PCM sounds, four patterns. |
+| Lauki | [lauki.html](lauki.html) | Original Object, General and Pattern palettes; four stored 540-box layouts. |
+| Slicer | [slicer.html](slicer.html) | Original General, Slices and Settings palettes; two settings; original flower2 PCM sample. |
+| SpinDrum | [spindrum.html](spindrum.html) | Existing classic HTML reconstruction using original graphics, sounds and settings. |
 
-Open [index.html](index.html) from a static web server, or open any instrument's HTML file locally. Each instrument is self-contained, uses Web Audio, and does not require Director, plugins, a backend or external JavaScript libraries. Browser audio may need a click to start. For Lauki and Slicer, import an audio file.
+Open [index.html](index.html) on a static web server, or open any instrument's HTML file locally. Each instrument is self-contained, uses Web Audio, and does not require Director, plugins, a backend or external JavaScript libraries. Browser audio may need a click to start.
 
 ## Connector
 
@@ -20,16 +20,22 @@ The original `app` file from the Windows distribution is a big-endian Director R
 - Click an actor's coloured square to start it on the selected connector.
 - Pattern 4 opens initially because it has assigned sounds; patterns 1–3 are MIDI-only until sounds are assigned.
 - Enable MIDI in a browser that supports Web MIDI, and select an available output. MIDI is not a dependency for audio playback.
-- Session files are new JSON files; binary Director session compatibility is not implemented.
+- Actors are drawn in the centre of their occupied cell; simultaneous actors form a centred group.
 
-This is a reconstruction, not an execution of the original compiled Lingo. Timing and probability implementation are approximations to be refined after listening tests. The original executable and proprietary Director runtime are not distributed here.
+## Lauki
+
+Based on the original Lauki beta 0.9.1 Director movie, including the recovered grid coordinates, layouts and palette artwork. Import a sound (the supplied archive has no playable sound sample). Click boxes to play up to eight simultaneous voices. Right-click stops a box. Hold Space and drag to reposition boxes; drag across empty space to select, and Shift adds to the selection. Object settings include the loop region, pause between repetitions, volume, mute, lock, loop and still/pause. Pitch and pan follow position.
+
+## Slicer
+
+Based on the Director movie, with the original two control nodes, eight coloured slice nodes, their connecting lines, the two stored settings and the embedded 8-bit flower2 sound. Press Space to start/stop. Drag the dark control node to vary length/pitch, the red control node to vary shift/start, and the coloured nodes to vary pan/volume. The Slices palette toggles individual layers. Import a sound to work with your own material.
+
+## Compatibility
+
+This is a reconstruction in HTML and JavaScript, not execution of the original compiled Lingo. Timing, sound parameter scaling and probability implementations are approximations to be refined after listening tests. Sampling in Lauki and Slicer captures the browser instrument's own internal stereo mix, rather than arbitrary system audio. New JSON session files include samples; binary Director session compatibility is not implemented. Web MIDI and browser decoding of imported audio formats depend on browser support. The original executable and proprietary Director runtime are not distributed here.
 
 ## Website integration
 
 Each instrument can be placed in its own directory, or linked from the corresponding software page of ixi-audio.net. No changes to the main ixi website are included in this repository.
-
-## Verification
-
-The four HTML documents are self-contained and their executable JavaScript passes Node syntax checks. The new Connector data is extracted from the original RIFX resources. Interactive browser and physical MIDI tests remain pending; Chromium was not available in the build environment.
 
 Original instruments: ixi software / ixi audio — https://www.ixi-audio.net/
