@@ -11,6 +11,20 @@ Browser recreations of the classic Macromedia Director instruments released by i
 
 Open [index.html](index.html) on a static web server, or open any instrument's HTML file locally. Each instrument is self-contained, uses Web Audio, and does not require Director, plugins, a backend or external JavaScript libraries. Browser audio may need a click to start.
 
+## Original stage dimensions
+
+The stage rectangle is taken directly from the DRCF configuration resource of each supplied Director movie:
+
+| Instrument | Original stage |
+| --- | --- |
+| Connector | 800 × 600 px |
+| Lauki | 800 × 615 px |
+| Slicer | 800 × 600 px |
+| SpinDrum | 800 × 600 px |
+
+Each web instrument has a fixed-size, centered workspace. The menu bar is additional to the stage, and palettes remain inside the workspace. Large browser windows do not enlarge the instruments; smaller windows can scroll without rescaling the stage. Canvas backing pixels are adjusted for device pixel ratio while the logical coordinates and displayed CSS-pixel size remain unchanged.
+
+
 ## Connector
 
 The original `app` file from the Windows distribution is a big-endian Director RIFX/MV93 movie, not the projector EXE. This edition preserves the original 15 connector shapes, three palette headers and backgrounds, five PCM sounds, and four stored patterns. Its JavaScript implements the probabilistic connector network, eight independent actors, beat/sound/random timing, MIDI note/channel/velocity, import of custom sounds, and JSON session save/load.
